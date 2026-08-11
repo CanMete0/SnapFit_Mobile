@@ -1,0 +1,23 @@
+workflows:
+  snapfit-android-ios-build:
+    name: SnapFit Mobil Uygulama Derlemesi
+    instance_type: mac_mini_m2
+    environment:
+      flutter: stable
+    scripts:
+      - name: Flutter Paketlerini Yükle
+        script: flutter packages pub get
+      - name: Android APK Oluştur
+        script: flutter build apk --release
+      - name: iOS Uygulaması Oluştur (Simülatör veya Test İçin)
+        script: flutter build ios --release --no-codesign
+    artifacts:
+      - build/app/outputs/flutter-apk/app-release.apk
+      - build/ios/iphoneos/Runner.app
+    publishing:
+      email:
+        recipients:
+          - test@test.com # Codemagic arayüzünden bunu kendi mailinize ayarlayabilirsiniz
+        notify:
+          success: true
+          failure: true
